@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: datadog-trace-repro
+  cloud:
+    aws:
+      region: us-east-1
+      sqs:
+        enabled: true
+
+localstack:
+  endpoint: http://localhost:4566
+
+logging:
+  level:
+    com.example.sqs: DEBUG
+    io.awspring.cloud: DEBUG
