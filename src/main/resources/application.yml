@@ -12,5 +12,5 @@ localstack:
 
 logging:
   level:
-    com.example.sqs: DEBUG
-    io.awspring.cloud: DEBUG
+    root: INFO
+    br.com.magnus: INFO
