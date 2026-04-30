@@ -46,4 +46,16 @@ public class SqsConfig {
         factory.setErrorHandler(errorHandler);
         return factory;
     }
+
+    @Bean
+    public SqsMessageListenerContainerFactory<String> sqsAsyncListenerContainerFactory(
+            SqsAsyncClient sqsAsyncClient,
+            AsyncErrorHandler asyncErrorHandler) {
+
+        SqsMessageListenerContainerFactory<String> factory = new SqsMessageListenerContainerFactory<>();
+        factory.setSqsAsyncClient(sqsAsyncClient);
+        factory.configure(options -> options.acknowledgementMode(AcknowledgementMode.ALWAYS));
+        factory.setErrorHandler(asyncErrorHandler);
+        return factory;
+    }
 }
